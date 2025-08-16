@@ -3,7 +3,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { Bot, User, Send, Loader2, Sparkles } from 'lucide-react';
-import { getAIResponse, type AIResponse } from '@/app/actions';
+import { getAIResponse } from '@/app/chat/actions';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -11,11 +11,15 @@ import { Input } from '@/components/ui/input';
 import { ImageGallery } from './image-gallery';
 import { useToast } from '@/hooks/use-toast';
 
-interface Message {
-  id: string;
-  role: 'user' | 'assistant';
+export interface AIResponse {
+  role: 'assistant';
   content: string;
   imageUrls?: string[];
+}
+
+interface Message extends AIResponse {
+  id: string;
+  role: 'user' | 'assistant';
 }
 
 export function ChatInterface() {

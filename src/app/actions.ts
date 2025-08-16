@@ -2,12 +2,7 @@
 'use server';
 
 import { generateIndianHistoryResponse } from '@/ai/flows/generate-indian-history-response';
-
-export interface AIResponse {
-  role: 'assistant';
-  content: string;
-  imageUrls?: string[];
-}
+import type { AIResponse } from '@/components/chat/chat-interface';
 
 export async function getAIResponse(prompt: string): Promise<AIResponse> {
   try {
