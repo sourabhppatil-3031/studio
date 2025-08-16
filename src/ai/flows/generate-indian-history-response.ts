@@ -46,7 +46,7 @@ const generateIndianHistoryResponseFlow = ai.defineFlow(
     // First, generate the text response.
     const { output: textOutput } = await textGenerationPrompt(input);
 
-    if (!textOutput) {
+    if (!textOutput || !textOutput.response) {
       throw new Error('Failed to generate text response.');
     }
 

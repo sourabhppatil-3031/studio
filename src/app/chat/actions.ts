@@ -1,4 +1,3 @@
-
 'use server';
 
 import { generateIndianHistoryResponse } from '@/ai/flows/generate-indian-history-response';
@@ -13,7 +12,7 @@ export async function getAIResponse(prompt: string) {
     }
     const aiResponse = await generateIndianHistoryResponse({ prompt });
     
-    if (!aiResponse.response && (!aiResponse.imageUrls || aiResponse.imageUrls.length === 0)) {
+    if (!aiResponse || !aiResponse.response) {
        return {
             role: 'assistant',
             content: "I couldn't find any information for that. Please try another topic.",
@@ -23,7 +22,7 @@ export async function getAIResponse(prompt: string) {
     return {
       role: 'assistant',
       content: aiResponse.response,
-      imageUrls: aiResponse.imageUrls,
+      imageUrls: aiResponse.imageUrls || [],
     };
   } catch (error) {
     console.error("Error getting AI response:", error);
