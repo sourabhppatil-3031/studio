@@ -2,6 +2,8 @@
 import { ChatInterface } from '@/components/chat/chat-interface';
 import { ScrollText } from 'lucide-react';
 
+export const maxDuration = 120;
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">

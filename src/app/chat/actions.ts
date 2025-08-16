@@ -2,9 +2,8 @@
 'use server';
 
 import { generateIndianHistoryResponse } from '@/ai/flows/generate-indian-history-response';
-import type { AIResponse } from '@/components/chat/chat-interface';
 
-export async function getAIResponse(prompt: string): Promise<AIResponse> {
+export async function getAIResponse(prompt: string) {
   try {
     if (!prompt) {
       return {
@@ -34,5 +33,3 @@ export async function getAIResponse(prompt: string): Promise<AIResponse> {
     };
   }
 }
-
-export const maxDuration = 120;
