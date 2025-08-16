@@ -43,18 +43,28 @@ const generateIndianHistoryResponseFlow = ai.defineFlow(
     outputSchema: GenerateIndianHistoryResponseOutputSchema,
   },
   async input => {
-    const [{ output: textOutput }, imageOutput] = await Promise.all([
-      textGenerationPrompt(input),
-      generateHistoricalImage({ prompt: input.prompt }),
-    ]);
+    // First, generate the text response.
+    const { output: textOutput } = await textGenerationPrompt(input);
 
     if (!textOutput) {
       throw new Error('Failed to generate text response.');
     }
 
+    // Then, generate the image.
+    let imageUrls: string[] = [];
+    try {
+      const imageOutput = await generateHistoricalImage({ prompt: input.prompt });
+      if (imageOutput && imageOutput.imageUrl) {
+        imageUrls.push(imageOutput.imageUrl);
+      }
+    } catch (e) {
+      console.error('Image generation failed, returning text only.', e);
+      // It's okay if image generation fails, we can proceed without it.
+    }
+    
     return {
       response: textOutput.response,
-      imageUrls: imageOutput ? [imageOutput.imageUrl] : [],
+      imageUrls: imageUrls,
     };
   }
 );
