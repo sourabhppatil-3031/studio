@@ -31,13 +31,13 @@ export function ImageGallery({ imageUrls }: ImageGalleryProps) {
         className="w-full"
       >
         <CarouselContent className="-ml-2 md:-ml-4">
-          {imageUrls.map((_, index) => (
+          {imageUrls.map((url, index) => (
             <CarouselItem key={index} className="pl-4 md:basis-1/2">
               <div className="p-1">
                 <Card className="overflow-hidden rounded-lg shadow-md transition-shadow hover:shadow-xl border-accent/20">
                   <CardContent className="flex aspect-video items-center justify-center p-0 relative bg-muted">
                     <Image
-                      src={`https://placehold.co/600x400.png`}
+                      src={url}
                       alt={`Historical image ${index + 1}`}
                       width={600}
                       height={400}
