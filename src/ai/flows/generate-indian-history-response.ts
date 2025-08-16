@@ -43,12 +43,21 @@ const generateIndianHistoryResponseFlow = ai.defineFlow(
     outputSchema: GenerateIndianHistoryResponseOutputSchema,
   },
   async input => {
-    // First, generate the text response.
-    const { output: textOutput } = await textGenerationPrompt(input);
+    let textResponse = '';
+    try {
+      // First, generate the text response.
+      const { output: textOutput } = await textGenerationPrompt(input);
 
-    if (!textOutput || !textOutput.response) {
-      throw new Error('Failed to generate text response.');
+      if (!textOutput || !textOutput.response) {
+        throw new Error('Failed to generate text response.');
+      }
+      textResponse = textOutput.response;
+    } catch (e) {
+      console.error('Text generation failed.', e);
+      // If text generation fails, we cannot proceed.
+      throw new Error('I was unable to generate a response for that topic. Please try another one.');
     }
+
 
     // Then, generate the image.
     let imageUrls: string[] = [];
@@ -63,7 +72,7 @@ const generateIndianHistoryResponseFlow = ai.defineFlow(
     }
     
     return {
-      response: textOutput.response,
+      response: textResponse,
       imageUrls: imageUrls,
     };
   }
