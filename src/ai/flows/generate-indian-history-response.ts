@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { generateHistoricalImage } from './generate-historical-image';
 
 const GenerateIndianHistoryResponseInputSchema = z.object({
   prompt: z.string().describe('The user prompt related to Indian history.'),
@@ -26,13 +27,11 @@ export async function generateIndianHistoryResponse(input: GenerateIndianHistory
   return generateIndianHistoryResponseFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'generateIndianHistoryResponsePrompt',
+const textGenerationPrompt = ai.definePrompt({
+  name: 'generateIndianHistoryTextPrompt',
   input: {schema: GenerateIndianHistoryResponseInputSchema},
-  output: {schema: GenerateIndianHistoryResponseOutputSchema},
+  output: {schema: z.object({ response: z.string() })},
   prompt: `You are an AI chatbot providing information about Indian history.  You should respond to the user prompt with accurate and engaging information.
-
-  If relevant, include information about related images from books and articles, and include the URLs of those images in the imageUrls field. Prioritize high-quality images.
 
   User Prompt: {{{prompt}}}`, 
 });
@@ -44,7 +43,18 @@ const generateIndianHistoryResponseFlow = ai.defineFlow(
     outputSchema: GenerateIndianHistoryResponseOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const [{ output: textOutput }, imageOutput] = await Promise.all([
+      textGenerationPrompt(input),
+      generateHistoricalImage({ prompt: input.prompt }),
+    ]);
+
+    if (!textOutput) {
+      throw new Error('Failed to generate text response.');
+    }
+
+    return {
+      response: textOutput.response,
+      imageUrls: imageOutput ? [imageOutput.imageUrl] : [],
+    };
   }
 );

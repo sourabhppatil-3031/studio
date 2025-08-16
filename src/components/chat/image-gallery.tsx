@@ -38,11 +38,11 @@ export function ImageGallery({ imageUrls }: ImageGalleryProps) {
                   <CardContent className="flex aspect-video items-center justify-center p-0 relative bg-muted">
                     <Image
                       src={url}
-                      alt={`Historical image ${index + 1}`}
+                      alt={`AI-generated historical image ${index + 1}`}
                       width={600}
                       height={400}
                       className="object-cover w-full h-full transition-transform duration-300 hover:scale-105"
-                      data-ai-hint="indian history"
+                      unoptimized
                     />
                   </CardContent>
                 </Card>
